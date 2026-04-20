@@ -15,10 +15,9 @@ def test_valid_path(temp_project: Path) -> None:
     assert safe_path
 
 
-def test_invalid_path(temp_project: Path) -> None:
-    with pytest.raises(FileNotFoundError, match="specified path"):
-        resolve_safe_path("abc123", get_allowed_root())
-
+def test_allowed_root_does_not_exist() -> None:
+    with pytest.raises(ValueError):
+        resolve_safe_path("README.md", Path("/nonexistent/path"))
 
 def test_path_traversal_attempt(temp_project: Path) -> None:
     with pytest.raises(PathTraversalError, match="escapes allowed root"):
