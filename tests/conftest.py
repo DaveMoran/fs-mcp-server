@@ -1,10 +1,11 @@
 import os
+from pathlib import Path
 
 import pytest
 
 
 @pytest.fixture
-def temp_project(tmp_path):
+def temp_project(tmp_path: Path) -> Path:
     """Create a temporary project structure for testing."""
     os.environ["FS_MCP_ROOT"] = str(tmp_path)
 
