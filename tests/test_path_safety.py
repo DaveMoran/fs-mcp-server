@@ -11,6 +11,12 @@ def test_valid_path():
 
   assert safe_path
 
+def test_invalid_path():
+  invalid_path = 'abc123'
+
+  with pytest.raises(FileNotFoundError, match="specified path"):
+    resolve_safe_path(invalid_path, get_allowed_root())
+
 
 def test_path_traversal_attempt():
   pass
