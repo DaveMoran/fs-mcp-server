@@ -1,0 +1,22 @@
+import pytest
+
+import os
+
+from fs_mcp_server.resources.config import get_allowed_root
+from fs_mcp_server.resources.utils import resolve_safe_path
+
+def test_valid_path():
+  valid_path = 'tests'
+  safe_path = resolve_safe_path(valid_path, get_allowed_root())
+
+  assert safe_path
+
+
+def test_path_traversal_attempt():
+  pass
+
+def test_symlink_escape_attempt():
+  pass
+
+def test_path_outside_root():
+  pass
