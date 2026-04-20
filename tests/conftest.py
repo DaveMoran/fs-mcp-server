@@ -2,6 +2,7 @@ import os
 
 import pytest
 
+
 @pytest.fixture
 def temp_project(tmp_path):
     """Create a temporary project structure for testing."""

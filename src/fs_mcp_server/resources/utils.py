@@ -10,7 +10,7 @@ def resolve_safe_path(raw_path: str, allowed_root: Path) -> Path:
     resolved = (allowed_root / raw_path).resolve()
     if not str(resolved).startswith(str(allowed_root.resolve())):
         raise PathTraversalError(f"Path '{raw_path}' escapes allowed root")
-    
+
     if not resolved.exists():
         raise FileNotFoundError(f"The specified path does not exist: {resolved}")
     return resolved
