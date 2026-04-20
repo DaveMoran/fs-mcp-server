@@ -6,30 +6,23 @@ from fs_mcp_server.resources.config import get_allowed_root
 from fs_mcp_server.resources.exceptions import PathTraversalError
 from fs_mcp_server.resources.utils import resolve_safe_path
 
-def test_valid_path():
-  valid_path = 'tests'
-  safe_path = resolve_safe_path(valid_path, get_allowed_root())
+def test_valid_path(temp_project):
+  safe_path = resolve_safe_path('src', get_allowed_root())
 
   assert safe_path
 
-def test_invalid_path():
-  invalid_path = 'abc123'
-
+def test_invalid_path(temp_project):
   with pytest.raises(FileNotFoundError, match="specified path"):
-    resolve_safe_path(invalid_path, get_allowed_root())
+    resolve_safe_path('abc123', get_allowed_root())
 
 
-def test_path_traversal_attempt():
-  path_traversal = '../tests'
-
+def test_path_traversal_attempt(temp_project):
   with pytest.raises(PathTraversalError, match="escapes allowed root"):
-    resolve_safe_path(path_traversal, get_allowed_root())
+    resolve_safe_path('../tests', get_allowed_root())
 
-def test_symlink_escape_attempt():
+def test_symlink_escape_attempt(temp_project):
   pass
 
-def test_path_outside_root():
-  absolute_path = '/Users/'
-
+def test_path_outside_root(temp_project):
   with pytest.raises(PathTraversalError, match="escapes allowed root"):
-    resolve_safe_path(absolute_path, get_allowed_root())
+    resolve_safe_path('/Users/', get_allowed_root())

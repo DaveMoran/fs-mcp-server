@@ -2,11 +2,11 @@ import os
 
 import pytest
 
-os.environ["FS_MCP_ROOT"] = "./"
-
 @pytest.fixture
 def temp_project(tmp_path):
     """Create a temporary project structure for testing."""
+    os.environ["FS_MCP_ROOT"] = str(tmp_path)
+
     # Create directories
     (tmp_path / "src").mkdir()
     (tmp_path / "tests").mkdir()
