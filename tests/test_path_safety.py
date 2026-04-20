@@ -3,6 +3,7 @@ import pytest
 import os
 
 from fs_mcp_server.resources.config import get_allowed_root
+from fs_mcp_server.resources.exceptions import PathTraversalError
 from fs_mcp_server.resources.utils import resolve_safe_path
 
 def test_valid_path():
@@ -19,10 +20,16 @@ def test_invalid_path():
 
 
 def test_path_traversal_attempt():
-  pass
+  path_traversal = '../tests'
+
+  with pytest.raises(PathTraversalError, match="escapes allowed root"):
+    resolve_safe_path(path_traversal, get_allowed_root())
 
 def test_symlink_escape_attempt():
   pass
 
 def test_path_outside_root():
-  pass
+  absolute_path = '/Users/'
+
+  with pytest.raises(PathTraversalError, match="escapes allowed root"):
+    resolve_safe_path(absolute_path, get_allowed_root())
