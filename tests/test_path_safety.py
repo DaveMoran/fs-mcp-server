@@ -21,7 +21,11 @@ def test_path_traversal_attempt(temp_project):
     resolve_safe_path('../tests', get_allowed_root())
 
 def test_symlink_escape_attempt(temp_project):
-  pass
+  symlink = temp_project / "escape_link"
+  symlink.symlink_to("/tmp")
+
+  with pytest.raises(PathTraversalError, match="escapes allowed root"):
+    resolve_safe_path("escape_link", get_allowed_root())
 
 def test_path_outside_root(temp_project):
   with pytest.raises(PathTraversalError, match="escapes allowed root"):
